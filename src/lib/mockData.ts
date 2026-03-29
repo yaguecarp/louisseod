@@ -1,0 +1,180 @@
+import { Appointment, ClinicalEntry, User } from "@/types";
+
+function relDate(offsetDays: number) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return d.toISOString().split("T")[0];
+}
+
+export const mockUsers: User[] = [
+  {
+    id: 1,
+    nombre: "Juan",
+    apellido: "Pérez",
+    email: "juan@email.com",
+    tel: "+54 11 4455-6677",
+    rol: "paciente",
+    edad: 32,
+    obraSocial: "OSDE",
+  },
+  {
+    id: 2,
+    nombre: "María",
+    apellido: "González",
+    email: "maria@email.com",
+    tel: "+54 11 5566-7788",
+    rol: "paciente",
+    edad: 28,
+    obraSocial: "Swiss Medical",
+  },
+  {
+    id: 3,
+    nombre: "Carlos",
+    apellido: "Rodríguez",
+    email: "carlos@email.com",
+    tel: "+54 11 6677-8899",
+    rol: "paciente",
+    edad: 45,
+    obraSocial: "Galeno",
+  },
+  {
+    id: 4,
+    nombre: "Ana",
+    apellido: "López",
+    email: "ana@email.com",
+    tel: "+54 11 7788-9900",
+    rol: "paciente",
+    edad: 35,
+    obraSocial: "PAMI",
+  },
+  {
+    id: 101,
+    nombre: "Louisse",
+    apellido: "de Oro",
+    email: "luisinadeoro@gmail.com",
+    tel: "+54 11 3344-5566",
+    rol: "doctor",
+    especialidad: "Odontología General",
+    matricula: "MP 42.331",
+  },
+];
+
+export const mockAppointments: Appointment[] = [
+  {
+    id: 1001,
+    pacienteId: 1,
+    fecha: relDate(0),
+    hora: "10:00",
+    tipo: "Control",
+    estado: "confirmado",
+    notas: "Revisión semestral",
+  },
+  {
+    id: 1002,
+    pacienteId: 1,
+    fecha: relDate(7),
+    hora: "14:30",
+    tipo: "Limpieza",
+    estado: "pendiente",
+    notas: "",
+  },
+  {
+    id: 1003,
+    pacienteId: 1,
+    fecha: relDate(-19),
+    hora: "09:00",
+    tipo: "Urgencia",
+    estado: "completado",
+    notas: "Dolor molar inferior",
+  },
+  {
+    id: 1004,
+    pacienteId: 1,
+    fecha: relDate(-130),
+    hora: "11:00",
+    tipo: "Control",
+    estado: "completado",
+    notas: "",
+  },
+  {
+    id: 1005,
+    pacienteId: 2,
+    fecha: relDate(0),
+    hora: "11:30",
+    tipo: "Limpieza",
+    estado: "confirmado",
+    notas: "",
+  },
+  {
+    id: 1006,
+    pacienteId: 2,
+    fecha: relDate(2),
+    hora: "15:00",
+    tipo: "Ortodoncia",
+    estado: "pendiente",
+    notas: "Ajuste brackets",
+  },
+  {
+    id: 1007,
+    pacienteId: 3,
+    fecha: relDate(1),
+    hora: "14:00",
+    tipo: "Extracción",
+    estado: "confirmado",
+    notas: "Muela del juicio",
+  },
+  {
+    id: 1008,
+    pacienteId: 4,
+    fecha: relDate(3),
+    hora: "09:30",
+    tipo: "Blanqueamiento",
+    estado: "pendiente",
+    notas: "",
+  },
+  {
+    id: 1009,
+    pacienteId: 3,
+    fecha: relDate(4),
+    hora: "16:00",
+    tipo: "Control",
+    estado: "pendiente",
+    notas: "",
+  },
+];
+
+export const mockClinicalHistory: ClinicalEntry[] = [
+  {
+    id: 2001,
+    pacienteId: 1,
+    fecha: "2025-03-10",
+    diagnostico: "Caries molar inferior izquierdo (36)",
+    tratamiento: "Obturación con composite",
+    observaciones:
+      "Paciente con buena tolerancia al procedimiento. Control en 3 meses.",
+  },
+  {
+    id: 2002,
+    pacienteId: 1,
+    fecha: "2024-11-20",
+    diagnostico: "Control semestral sin patologías",
+    tratamiento: "Profilaxis y fluorización",
+    observaciones: "Encías saludables. Higiene bucal regular.",
+  },
+  {
+    id: 2003,
+    pacienteId: 2,
+    fecha: "2024-10-15",
+    diagnostico: "Maloclusión clase II",
+    tratamiento: "Colocación de aparato ortodóntico fijo",
+    observaciones: "Iniciado tratamiento de 18 meses estimados.",
+  },
+  {
+    id: 2004,
+    pacienteId: 3,
+    fecha: "2025-01-08",
+    diagnostico: "Pericoronitis tercer molar superior",
+    tratamiento: "Prescripción antibiótica, programar extracción",
+    observaciones: "Derivar cirugía maxilofacial si empeora.",
+  },
+];
