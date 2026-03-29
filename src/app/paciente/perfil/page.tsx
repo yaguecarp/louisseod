@@ -74,9 +74,9 @@ export default function PerfilPage() {
               {form.nombre} {form.apellido}
             </p>
             <p className="text-sm text-gray-500">{form.email}</p>
-            <Badge variant="blue" className="mt-1">
-              Paciente
-            </Badge>
+            <span className="mt-1 inline-block">
+              <Badge variant="blue">Paciente</Badge>
+            </span>
           </div>
         </div>
 
